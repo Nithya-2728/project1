@@ -4,7 +4,7 @@
     "backend": {
       "root": "backend",
       "framework": "flask",
-      "entrypoint": "app.py"
+      "entrypoint": "index.py"
     },
     "frontend": {
       "root": "frontend",

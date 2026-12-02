@@ -69,6 +69,9 @@ def create_app(test_config=None):
 
     with app.app_context():
         db.create_all()
+        if not app.config.get("TESTING") and User.query.count() == 0:
+            from .seed import seed_demo_data
+            seed_demo_data(app.config["UPLOAD_DIR"])
 
     @app.cli.command("seed-db")
     def seed_db_command():
