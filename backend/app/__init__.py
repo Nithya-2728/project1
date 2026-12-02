@@ -16,7 +16,10 @@ def create_app(test_config=None):
     app = Flask(__name__)
 
     base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-    default_db = f"sqlite:///{os.path.join(base_dir, 'campusfind.db')}"
+    is_vercel = bool(os.environ.get("VERCEL"))
+    default_db_path = "/tmp/campusfind.db" if is_vercel else os.path.join(base_dir, "campusfind.db")
+    default_db = f"sqlite:///{default_db_path}"
+    default_upload_dir = "/tmp/uploads" if is_vercel else os.path.join(base_dir, os.environ.get("UPLOAD_DIR", "uploads"))
 
     app.config.update(
         SQLALCHEMY_DATABASE_URI=os.environ.get("DATABASE_URL", default_db),
@@ -24,7 +27,7 @@ def create_app(test_config=None):
         JWT_SECRET_KEY=os.environ.get("JWT_SECRET_KEY", "dev-secret-change-in-production"),
         JWT_ACCESS_TOKEN_EXPIRES=timedelta(hours=4),
         MAX_CONTENT_LENGTH=5 * 1024 * 1024,
-        UPLOAD_DIR=os.path.abspath(os.path.join(base_dir, os.environ.get("UPLOAD_DIR", "uploads"))),
+        UPLOAD_DIR=os.path.abspath(default_upload_dir),
         SYNC_EMBEDDINGS=True,
     )
 
