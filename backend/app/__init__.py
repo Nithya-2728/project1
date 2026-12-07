@@ -19,10 +19,13 @@ def create_app(test_config=None):
     is_vercel = bool(os.environ.get("VERCEL"))
     default_db_path = "/tmp/campusfind.db" if is_vercel else os.path.join(base_dir, "campusfind.db")
     default_db = f"sqlite:///{default_db_path}"
+    raw_db_url = os.environ.get("DATABASE_URL") or os.environ.get("POSTGRES_URL") or default_db
+    if raw_db_url.startswith("postgres://"):
+        raw_db_url = raw_db_url.replace("postgres://", "postgresql://", 1)
     default_upload_dir = "/tmp/uploads" if is_vercel else os.path.join(base_dir, os.environ.get("UPLOAD_DIR", "uploads"))
 
     app.config.update(
-        SQLALCHEMY_DATABASE_URI=os.environ.get("DATABASE_URL", default_db),
+        SQLALCHEMY_DATABASE_URI=raw_db_url,
         SQLALCHEMY_TRACK_MODIFICATIONS=False,
         JWT_SECRET_KEY=os.environ.get("JWT_SECRET_KEY", "dev-secret-change-in-production"),
         JWT_ACCESS_TOKEN_EXPIRES=timedelta(hours=4),

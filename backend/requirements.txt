@@ -8,6 +8,6 @@ pillow>=10.0.0
 numpy>=1.26.0
 pytest>=8.0.0
 gunicorn>=22.0.0
+psycopg2-binary>=2.9.9
 # Optional for full pretrained CLIP inference:
 # sentence-transformers>=3.0.0
-# psycopg2-binary>=2.9.9
