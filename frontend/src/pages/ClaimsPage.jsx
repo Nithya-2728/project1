@@ -1,3 +1,5 @@
+import { ArrowLeft, ClipboardCheck, Inbox } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { api } from "../api";
 
@@ -41,13 +43,17 @@ export default function ClaimsPage({ token }) {
   if (loading) return <div className="card">Loading claims...</div>;
 
   return (
-    <div>
-      <h1 style={{ marginTop: 0 }}>Claims &amp; Ownership Verification</h1>
-      {error && <div className="alert alert-error">{error}</div>}
+    <div className="student-page">
+      <Link className="back-link" to="/dashboard"><ArrowLeft size={17} aria-hidden="true" /> Back to overview</Link>
+      <header className="student-page-heading">
+        <h1>Claims</h1>
+        <p>Track your claims and review ownership details for items you found.</p>
+      </header>
+      {error && <div className="alert alert-error" role="alert">{error}</div>}
 
       <div className="grid-2">
         <div className="card">
-          <h2 style={{ marginTop: 0 }}>My Submitted Claims</h2>
+          <h2 className="workflow-heading"><ClipboardCheck size={20} aria-hidden="true" /> Submitted claims</h2>
           {submitted.length === 0 ? (
             <p style={{ color: "var(--text-muted)" }}>You have not submitted any claims yet.</p>
           ) : (
@@ -67,7 +73,7 @@ export default function ClaimsPage({ token }) {
         </div>
 
         <div className="card">
-          <h2 style={{ marginTop: 0 }}>Finder Review Queue</h2>
+          <h2 className="workflow-heading"><Inbox size={20} aria-hidden="true" /> Incoming claims</h2>
           {reviewQueue.length === 0 ? (
             <p style={{ color: "var(--text-muted)" }}>No incoming claims on your found item reports.</p>
           ) : (

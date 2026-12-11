@@ -2,27 +2,32 @@ import { useEffect, useState } from "react";
 import { fetchAuthImageUrl } from "../api";
 
 export default function AuthImage({ src, alt, token, className = "item-thumb" }) {
-  const [blobUrl, setBlobUrl] = useState(null);
+  const [image, setImage] = useState(null);
 
   useEffect(() => {
-    let active = true;
-    let currentUrl = null;
     if (!src || !token) return;
-    fetchAuthImageUrl(src, token).then((url) => {
-      if (active && url) {
+    let active = true;
+    let currentUrl;
+    fetchAuthImageUrl(src, token)
+      .catch(() => null)
+      .then((url) => {
+        if (!active) {
+          if (url) URL.revokeObjectURL(url);
+          return;
+        }
         currentUrl = url;
-        setBlobUrl(url);
-      }
-    });
+        setImage({ src, token, url });
+      });
     return () => {
       active = false;
       if (currentUrl) URL.revokeObjectURL(currentUrl);
     };
   }, [src, token]);
 
-  if (!src) return null;
-  if (!blobUrl) {
-    return <div style={{ padding: "1rem", background: "#f1f5f9", borderRadius: 8 }}>Loading photo...</div>;
+  if (!src || !token) return null;
+  if (image?.src !== src || image?.token !== token) {
+    return <span className="photo-state">Loading photo…</span>;
   }
-  return <img src={blobUrl} alt={alt} className={className} />;
+  if (!image.url) return <span className="photo-state">Photo unavailable</span>;
+  return <img src={image.url} alt={alt} className={className} />;
 }

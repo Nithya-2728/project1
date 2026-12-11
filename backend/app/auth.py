@@ -1,4 +1,3 @@
-import os
 from flask import Blueprint, jsonify, request
 from flask_jwt_extended import create_access_token
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -18,12 +17,8 @@ def register():
     if not name or not email or len(password) < 6:
         return jsonify({"error": "Name, valid email, and password (min 6 chars) are required"}), 400
 
-    campus_domain = os.environ.get("CAMPUS_DOMAIN", "").strip().lower()
-    if campus_domain and "@" in email:
-        domain = email.split("@", 1)[1]
-        if domain != campus_domain and not domain.endswith(f".{campus_domain}"):
-            return jsonify({"error": f"Email must belong to {campus_domain}"}), 400
-    elif "@" not in email:
+    mailbox, separator, domain = email.partition("@")
+    if not mailbox or not separator or not domain or "@" in domain or any(char.isspace() for char in email):
         return jsonify({"error": "Invalid email format"}), 400
 
     if User.query.filter_by(email=email).first():

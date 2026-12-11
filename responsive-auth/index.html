@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive Auth Demo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<main class="layout">
+  <aside class="intro">
+    <p class="brand">ACCESS / DEMO</p>
+    <h1>Welcome to your workspace.</h1>
+    <p>One simple experience across mobile, tablet and desktop.</p>
+    <p>Practice only. Use a fictional email and password.</p>
+  </aside>
+  <section class="panel">
+    <div id="auth">
+      <div class="tabs">
+        <button id="loginTab" type="button" aria-pressed="true">Login</button>
+        <button id="registerTab" type="button" aria-pressed="false">Register</button>
+      </div>
+      <form id="login">
+        <h2>Sign in</h2>
+        <label for="le">Email</label>
+        <input id="le" type="email" required autocomplete="username">
+        <label for="lp">Password</label>
+        <input id="lp" type="password" required autocomplete="current-password">
+        <label class="check"><input type="checkbox" data-show="lp"> Show password</label>
+        <button class="primary">Login</button>
+      </form>
+      <form id="register" hidden>
+        <h2>Create account</h2>
+        <label for="name">Full name</label>
+        <input id="name" required maxlength="80" autocomplete="name">
+        <label for="re">Email</label>
+        <input id="re" type="email" required autocomplete="username">
+        <label for="rp">Password (minimum 8 characters)</label>
+        <input id="rp" type="password" minlength="8" required autocomplete="new-password">
+        <label for="cp">Confirm password</label>
+        <input id="cp" type="password" required autocomplete="new-password">
+        <label class="check"><input type="checkbox" data-show="rp,cp"> Show passwords</label>
+        <button class="primary">Register</button>
+      </form>
+    </div>
+    <div id="dashboard" hidden>
+      <h2 id="welcome"></h2>
+      <p>You are signed in to the demonstration.</p>
+      <button id="logout" class="primary">Logout</button>
+    </div>
+    <p id="message" role="status" aria-live="polite"></p>
+    <small>Demo accounts exist only until this page is reloaded.</small>
+  </section>
+</main>
+</body>
+</html>

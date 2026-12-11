@@ -22,6 +22,8 @@ def create_app(test_config=None):
     raw_db_url = os.environ.get("DATABASE_URL") or os.environ.get("POSTGRES_URL") or default_db
     if raw_db_url.startswith("postgres://"):
         raw_db_url = raw_db_url.replace("postgres://", "postgresql://", 1)
+    elif raw_db_url.startswith("mysql://"):
+        raw_db_url = raw_db_url.replace("mysql://", "mysql+pymysql://", 1)
     default_upload_dir = "/tmp/uploads" if is_vercel else os.path.join(base_dir, os.environ.get("UPLOAD_DIR", "uploads"))
 
     app.config.update(
@@ -72,15 +74,6 @@ def create_app(test_config=None):
 
     with app.app_context():
         db.create_all()
-        if not app.config.get("TESTING") and User.query.count() == 0:
-            from .seed import seed_demo_data
-            seed_demo_data(app.config["UPLOAD_DIR"])
-
-    @app.cli.command("seed-db")
-    def seed_db_command():
-        from .seed import seed_demo_data
-        seed_demo_data(app.config["UPLOAD_DIR"])
-        click.echo("Seeded CampusFind demo data.")
 
     @app.cli.command("create-staff")
     @click.option("--name", required=True)

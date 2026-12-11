@@ -9,5 +9,7 @@ numpy>=1.26.0
 pytest>=8.0.0
 gunicorn>=22.0.0
 psycopg2-binary>=2.9.9
+pymysql>=1.1.0
+cryptography>=42.0.0
 # Optional for full pretrained CLIP inference:
 # sentence-transformers>=3.0.0

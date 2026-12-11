@@ -1,0 +1,42 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; min-height: 100vh; display: grid;
+  place-items: center; padding: 24px;
+  font: 16px/1.5 system-ui, sans-serif;
+  background: #edf3fa; color: #14263b;
+}
+.layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  width: 100%; max-width: 960px; overflow: hidden;
+  border-radius: 24px; background: white;
+  box-shadow: 0 16px 48px #18314d20;
+}
+.intro { background: #153b60; color: white; padding: 48px; }
+.brand { letter-spacing: 3px; font-size: 12px; }
+h1 { font-size: clamp(28px, 4vw, 46px); line-height: 1.15; }
+.panel { padding: 36px; min-width: 0; }
+.tabs { display: flex; gap: 8px; }
+button, input { font: inherit; }
+button { cursor: pointer; min-height: 44px; border: 0; border-radius: 8px; }
+.tabs button { flex: 1; background: #e8eef5; color: #153b60; }
+.tabs button[aria-pressed="true"], .primary { background: #1559a0; color: white; }
+label { display: block; margin: 12px 0 5px; }
+input:not([type="checkbox"]) {
+  width: 100%; min-height: 44px; padding: 10px;
+  border: 1px solid #8295a9; border-radius: 8px;
+}
+.check { display: flex; align-items: center; gap: 8px; }
+.primary { width: 100%; margin-top: 16px; }
+:focus-visible { outline: 3px solid #d97706; outline-offset: 3px; }
+#message { overflow-wrap: anywhere; color: #1559a0; }
+small { color: #526477; }
+@media (max-width: 768px) {
+  .layout { grid-template-columns: 1fr; max-width: 520px; }
+  .intro, .panel { padding: 24px; }
+}
+@media (max-width: 480px) {
+  body { padding: 12px; }
+  .intro, .panel { padding: 18px; }
+  .layout { border-radius: 14px; }
+}

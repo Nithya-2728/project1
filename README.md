@@ -17,9 +17,10 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-flask --app app:create_app seed-db
 flask --app app:create_app run --port 5000
 ```
+
+The backend creates the tables on startup. Use `flask --app app:create_app create-staff --help` to provision staff accounts. An administrator can add campus locations.
 
 ### 2. Frontend
 ```bash
